@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-type="service" data-motion data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your coverage | LONGSHOTS Studios</title>
+<meta name="description" content="Plan event coverage, portraits or a film with LONGSHOTS Studios in Abuja. Send the date and programme and we reply within one working day.">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+<meta property="og:title" content="Plan your coverage | LONGSHOTS Studios"><meta property="og:description" content="Plan event coverage, portraits or a film with LONGSHOTS Studios in Abuja. Send the date and programme and we reply within one working day."><meta property="og:image" content="img/work/p01-1920.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="icon" href="img/logo/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">Skip to content</a>
+<div data-header></div>
+<main id="main">
+  <section class="page-hero" data-enter aria-labelledby="page-h">
+    <div class="wrap">
+      <span class="label">Plan your coverage</span>
+      <h1 id="page-h">Tell us about your event.</h1>
+      <p class="lead">Fill in what you know. We reply within one working day with a short plan and a clear quote.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Booking form and contact details">
+    <div class="wrap contact-grid">
+      <form class="booking" novalidate>
+        <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="org">Organisation</label><input id="org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="phone">Phone or WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <fieldset class="field full">
+          <legend>What do you need? *</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="service" value="Event coverage"><span>Event coverage</span></label>
+            <label><input type="checkbox" name="service" value="Portraits"><span>Portraits</span></label>
+            <label><input type="checkbox" name="service" value="Event film"><span>Event film</span></label>
+            <label><input type="checkbox" name="service" value="Personal session"><span>Personal session</span></label>
+            <label><input type="checkbox" name="service" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="date">Date</label><input id="date" name="date" type="date"></div>
+        <div class="field"><label for="location">Venue or city</label><input id="location" name="location"></div>
+        <div class="field full"><label for="budget">Budget</label>
+          <select id="budget" name="budget"><option value="">Choose a range</option><option>Under ₦250,000</option><option>₦250,000 to ₦500,000</option><option>₦500,000 to ₦1,000,000</option><option>₦1,000,000 to ₦2,500,000</option><option>Over ₦2,500,000</option><option>Not sure yet</option></select></div>
+        <div class="field full"><label for="message">Tell us about it</label><textarea id="message" name="message" placeholder="The occasion, the programme, the guests who matter and what the pictures are for"></textarea></div>
+        <p class="form-note">Sending opens your email app with everything filled in. Prefer WhatsApp? Use the button beside the form.</p>
+        <div class="field full"><button class="btn" type="submit" style="justify-self:start">Send your enquiry</button></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="info" aria-label="Contact details">
+        <div><h3>Email</h3><a data-studio="email" href="#">longshots911@gmail.com</a><small>We reply within one working day</small></div>
+        <div><h3>Phone</h3><a data-studio="phone" href="#">+234 813 334 5776</a><small>Monday to Saturday, 9am to 6pm</small></div>
+        <div><h3>WhatsApp</h3><a class="btn btn--ghost" data-studio="whatsapp" href="#" style="margin-top:6px">Chat on WhatsApp</a></div>
+        <div><h3>Instagram</h3><a data-studio="instagram" href="#">@longshots__</a><small>New work every week</small></div>
+        <div><h3>Studio</h3><p data-studio="city">Abuja, Nigeria</p><small>Mobile studio: we come to your venue anywhere in Nigeria or abroad</small></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+<script src="js/main.js?v=2"></script>
+<script>
+  // a service must be chosen: mirror the checkbox group into the form's validity
+  (() => {
+    const form = document.querySelector('form.booking');
+    const boxes = [...form.querySelectorAll('input[name="service"]')];
+    const sync = () => boxes[0].setCustomValidity(boxes.some(b => b.checked) ? '' : 'Choose at least one service');
+    boxes.forEach(b => b.addEventListener('change', sync)); sync();
+  })();
+</script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>
