@@ -317,3 +317,46 @@ fieldset.field { border: 0; }
 
 /* hero: keep the moving layers on their own compositor layers so the first change is as smooth as the rest */
 .worlds .wbg, .worlds .wframe, .worlds__words span, .worlds .wcopy { will-change: transform, opacity; }
+
+/* ---------- phone layout (Dec 2026) ---------- */
+@media (max-width: 860px) {
+  .section, .close { min-height: 0; }
+  .section { padding: 56px 0; }
+  .close .wrap { padding-top: 72px; padding-bottom: 64px; gap: 20px; }
+  .contact-grid .info { order: -1; }
+}
+@media (max-width: 600px) {
+  .section { padding: 48px 0; }
+  .section-head { margin-bottom: 24px; }
+  /* service cards: swipe sideways instead of a long stack */
+  .cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 8px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 78%; scroll-snap-align: start; gap: 12px; }
+  .card .frame { aspect-ratio: 4 / 3; }
+  .card h3 { font-size: 21px; }
+  .card p { font-size: 15px; }
+  /* galleries: two columns of smaller pictures */
+  .gallery { columns: 2; column-gap: 10px; }
+  .gallery a { margin-bottom: 10px; border-radius: var(--r); }
+  .wall { gap: 10px; grid-auto-rows: 120px; }
+  .split .frame { max-height: 52svh; }
+  .svc { padding: 40px 0; gap: 20px; }
+  .svc ul { gap: 6px; }
+  .steps li { padding: 16px 0; grid-template-columns: 40px 1fr; }
+  .faq summary { font-size: 17px; padding: 18px 0; }
+  .close p { font-size: 17px; }
+  /* contact details card */
+  .info { padding: 22px; gap: 16px; }
+  .info a, .info p { font-size: 16px; }
+  /* compact footer */
+  .site-footer { padding: 40px 0 88px; font-size: 14px; }
+  .site-footer .top { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding-bottom: 24px; }
+  .site-footer .top > div:first-child, .site-footer .top > div:last-child { grid-column: 1 / -1; }
+  .site-footer .top > div:first-child img { width: 150px; }
+  .site-footer .top > div:first-child p { margin-top: 10px; }
+  .site-footer h4 { margin-bottom: 4px; }
+  .site-footer ul a { min-height: 34px; }
+  .site-footer ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .site-footer .top > div:nth-child(2), .site-footer .top > div:nth-child(3) { grid-column: 1 / -1; }
+  .site-footer .bottom { padding-top: 18px; font-size: 13px; }
+}
